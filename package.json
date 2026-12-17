@@ -1,22 +1,30 @@
 {
-  "name": "amesio",
-  "version": "0.0.0",
-  "description": "JavaScript SDK for the Amesio public API",
+  "name": "@amesio/javascript",
+  "version": "1.0.0",
+  "description": "Official Amesio JavaScript SDK (CommonJS)",
   "author": "Amesio <support@amesio.com>",
   "license": "Apache-2.0",
-  "homepage": "https://amesio.com/documentation/sdk/javascript",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/amesio/sdk-javascript.git"
-  },
+  "homepage": "https://amesio.com/business/docs/sdks/javascript",
   "type": "commonjs",
-  "main": "lib/v1/index.js",
+  "main": "./lib/v1/index.js",
+  "types": "./lib/v1/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/v1/index.d.ts",
+      "default": "./lib/v1/index.js"
+    },
+    "./v1": {
+      "types": "./lib/v1/index.d.ts",
+      "default": "./lib/v1/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "lib/"
   ],
   "dependencies": {
-    "axios": "^1.20.0",
-    "fflate": "^0.8.3"
+    "axios": "1.21.1",
+    "fflate": "0.8.3"
   },
   "engines": {
     "node": ">=22.0.0"
