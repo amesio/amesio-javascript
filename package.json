@@ -2,7 +2,7 @@
   "name": "@amesio/javascript",
   "version": "1.0.5",
   "description": "JavaScript library for the Amesio API",
-  "author": "Amesio <support@amesio.com>",
+  "author": "Amesio <support+open-source@amesio.com>",
   "license": "Apache-2.0",
   "homepage": "https://amesio.com/business/docs/sdks/javascript",
   "keywords": [
