@@ -1,10 +1,22 @@
 {
   "name": "@amesio/javascript",
-  "version": "1.0.1",
-  "description": "Official Amesio JavaScript SDK (CommonJS)",
+  "version": "1.0.5",
+  "description": "JavaScript library for the Amesio API",
   "author": "Amesio <support@amesio.com>",
   "license": "Apache-2.0",
   "homepage": "https://amesio.com/business/docs/sdks/javascript",
+  "keywords": [
+    "amesio",
+    "amesio-sdk",
+    "javascript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amesio/amesio-javascript.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amesio/amesio-javascript/issues"
+  },
   "type": "commonjs",
   "main": "./lib/v1/index.js",
   "types": "./lib/v1/index.d.ts",

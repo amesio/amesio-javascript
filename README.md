@@ -2,11 +2,11 @@
 
 [![npm](https://img.shields.io/npm/v/@amesio/javascript)](https://www.npmjs.com/package/@amesio/javascript)
 
-Official Amesio JavaScript SDK (CommonJS, Node.js 22 or later).
+Official Amesio JavaScript SDK (CommonJS).
 
 📖 **[Documentation](https://amesio.com/business/docs/sdks/javascript)** · 📦 **[NPM](https://www.npmjs.com/package/@amesio/javascript)**
 
-## Where to get it
+## Install
 
 - **npm**: [@amesio/javascript](https://www.npmjs.com/package/@amesio/javascript)
 
@@ -15,6 +15,11 @@ Official Amesio JavaScript SDK (CommonJS, Node.js 22 or later).
   ```
 
 The SDK is CommonJS, so it is on npm alone: JSR takes ES modules only.
+
+## Supported runtimes
+
+- Node.js `>=22.0.0` (the package's `engines`).
+- Cloudflare Workers, tested on workerd 1.20261216.1, bundled by Wrangler with no `nodejs_compat` flag.
 
 ## Quick start
 
@@ -42,6 +47,51 @@ async function main() {
 }
 
 main();
+```
+
+### Cloudflare Workers
+
+A worker is an ES module; Wrangler bundles the CommonJS package into it. The
+key is a secret of the worker, which reaches the handler in `env`.
+
+```javascript workerd
+import { Client, ClientV1WorkspacesReadWorkspaceBookingsCommand } from '@amesio/javascript';
+
+export default {
+  async fetch(_request, env) {
+    const client = new Client({
+      apiKey: env.AMESIO_API_KEY,
+    });
+
+    const result = await client.send(new ClientV1WorkspacesReadWorkspaceBookingsCommand({
+      params: {
+        workspaceId: '<workspace-id>',
+      },
+      query: {
+        limit: 25,
+      },
+    }), {
+      raiseOnError: false,
+    });
+
+    if (!result.success) {
+      return Response.json(result.body, {
+        status: Number(result.statusCode),
+      });
+    }
+
+    return Response.json(result.body.items.map((booking) => ({
+      id: booking.id,
+      startAt: booking.startAt,
+    })));
+  },
+};
+```
+
+```bash
+npm install @amesio/javascript
+npx wrangler secret put AMESIO_API_KEY
+npx wrangler deploy
 ```
 
 `require('@amesio/javascript')` gives the latest API version, the same as
@@ -131,6 +181,17 @@ Every request this SDK sends carries an `X-User-Agent` header naming the SDK and
 Amesio uses this header only for maintaining API compatibility, debugging, and planning SDK deprecations. It keeps only aggregate counts per software name and version, never stored with your account, API key or IP address. See the [Privacy Policy](https://amesio.com/legal/privacy).
 
 To turn it off, pass `telemetryDisabled: true` when you create the client, or set the environment variable `AMESIO_TELEMETRY_DISABLED=1`. The SDK then sends no `X-User-Agent`. A browser has no environment variables, so there only `telemetryDisabled` turns it off.
+
+For example:
+
+```javascript
+const { Client } = require('@amesio/javascript');
+
+const client = new Client({
+  apiKey: process.env.AMESIO_API_KEY,
+  telemetryDisabled: true,
+});
+```
 
 ## License
 
